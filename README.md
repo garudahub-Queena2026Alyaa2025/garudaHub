@@ -65,3 +65,5 @@ Lihat folder `docs/user/` bila tersedia.
 ## Lisensi
 
 MIT. Lihat [LICENSE](LICENSE).
+# garudaHub
+Project Garuda-Hub menggunakan Laravel MVC
