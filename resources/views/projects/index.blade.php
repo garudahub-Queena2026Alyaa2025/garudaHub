@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -9,11 +8,23 @@
 <body>
     <h1>Daftar Proyek Garuda Hub</h1>
 
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit">Logout</button>
+    </form>
+
+    <br>
+
+
     @if (session('success'))
         <p>{{ session('success') }}</p>
     @endif
 
+
     <a href="{{ route('projects.create') }}">+ Tambah Proyek</a>
+
+    <br><br>
+
 
     <table border="1" cellpadding="10">
         <thead>
@@ -31,22 +42,34 @@
             @forelse ($projects as $project)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
+
                     <td>{{ $project->judul }}</td>
+
                     <td>{{ $project->kategori }}</td>
+
                     <td>
                         Rp{{ number_format($project->budget_min) }}
-                        - Rp{{ number_format($project->budget_max) }}
+                        -
+                        Rp{{ number_format($project->budget_max) }}
                     </td>
+
                     <td>{{ $project->status }}</td>
+
                     <td>
-                        <a href="{{ route('projects.show', $project->id) }}">Detail</a>
+                        <a href="{{ route('projects.show', $project->id) }}">
+                            Detail
+                        </a>
                         |
-                        <a href="{{ route('projects.edit', $project->id) }}">Edit</a>
+
+                        <a href="{{ route('projects.edit', $project->id) }}">
+                            Edit
+                        </a>
 
                         <form action="{{ route('projects.destroy', $project->id) }}"
                               method="POST">
                             @csrf
                             @method('DELETE')
+
                             <button type="submit">Hapus</button>
                         </form>
                     </td>
@@ -58,5 +81,6 @@
             @endforelse
         </tbody>
     </table>
+
 </body>
 </html>

@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
-use App\Models\User;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
+
     public function index()
     {
         $projects = Project::with('client')->latest()->get();
@@ -17,15 +17,17 @@ class ProjectController extends Controller
 
     public function create()
     {
-        $clients = User::where('role', 'klien')->get();
+        abort_unless(auth()->user()->role === 'klien', 403);
 
-        return view('projects.create', compact('clients'));
+        return view('projects.create');
     }
+
 
     public function store(Request $request)
     {
+        abort_unless(auth()->user()->role === 'klien', 403);
+
         $validated = $request->validate([
-            'client_id' => 'required|exists:users,id',
             'judul' => 'required|string|max:200',
             'deskripsi' => 'required|string',
             'kategori' => 'required|string|max:50',
@@ -35,15 +37,12 @@ class ProjectController extends Controller
             'status' => 'required|in:terbuka,ditutup',
         ]);
 
-        User::where('id', $validated['client_id'])
-            ->where('role', 'klien')
-            ->firstOrFail();
-
-        Project::create($validated);
+        auth()->user()->projects()->create($validated);
 
         return redirect()->route('projects.index')
             ->with('success', 'Proyek berhasil ditambahkan.');
     }
+
 
     public function show(Project $project)
     {
@@ -52,17 +51,28 @@ class ProjectController extends Controller
         return view('projects.show', compact('project'));
     }
 
+
     public function edit(Project $project)
     {
-        $clients = User::where('role', 'klien')->get();
+        abort_unless(
+            auth()->user()->role === 'klien'
+            && $project->client_id === auth()->id(),
+            403
+        );
 
-        return view('projects.edit', compact('project', 'clients'));
+        return view('projects.edit', compact('project'));
     }
+
 
     public function update(Request $request, Project $project)
     {
+        abort_unless(
+            auth()->user()->role === 'klien'
+            && $project->client_id === auth()->id(),
+            403
+        );
+
         $validated = $request->validate([
-            'client_id' => 'required|exists:users,id',
             'judul' => 'required|string|max:200',
             'deskripsi' => 'required|string',
             'kategori' => 'required|string|max:50',
@@ -72,18 +82,21 @@ class ProjectController extends Controller
             'status' => 'required|in:terbuka,ditutup',
         ]);
 
-        User::where('id', $validated['client_id'])
-            ->where('role', 'klien')
-            ->firstOrFail();
-
         $project->update($validated);
 
         return redirect()->route('projects.index')
             ->with('success', 'Proyek berhasil diperbarui.');
     }
 
+
     public function destroy(Project $project)
     {
+        abort_unless(
+            auth()->user()->role === 'klien'
+            && $project->client_id === auth()->id(),
+            403
+        );
+
         $project->delete();
 
         return redirect()->route('projects.index')

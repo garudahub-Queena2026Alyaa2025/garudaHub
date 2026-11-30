@@ -9,6 +9,8 @@
 <body>
     <h1>Tambah Proyek Baru</h1>
 
+    <p>Klien: {{ auth()->user()->nama }}</p>
+
     @if ($errors->any())
         <ul>
             @foreach ($errors->all() as $error)
@@ -19,23 +21,6 @@
 
     <form action="{{ route('projects.store') }}" method="POST">
         @csrf
-
-
-    <label for="client_id">Pilih Klien</label>
-
-    <select name="client_id" id="client_id" required>
-    <option value="">-- Pilih Klien --</option>
-
-    @forelse ($clients as $client)
-        <option value="{{ $client->id }}">
-            {{ $client->nama }}
-        </option>
-    @empty
-        <option value="" disabled>Belum ada data klien</option>
-    @endforelse
-    </select>
-
-        <br><br>
 
         <label>Judul Proyek</label>
         <input type="text" name="judul" value="{{ old('judul') }}" required>
