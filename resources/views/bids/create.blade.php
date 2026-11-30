@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -35,20 +34,9 @@
         </select>
         <br><br>
 
-        <label for="developer_id">Pilih Developer</label>
-        <select name="developer_id" id="developer_id" required>
-            <option value="">-- Pilih Developer --</option>
-
-            @forelse ($developers as $developer)
-                <option value="{{ $developer->id }}"
-                    {{ old('developer_id') == $developer->id ? 'selected' : '' }}>
-                    {{ $developer->nama }}
-                </option>
-            @empty
-                <option value="" disabled>Belum ada data developer</option>
-            @endforelse
-        </select>
-        <br><br>
+        <label>Developer</label>
+        <p>{{ auth()->user()->nama }}</p>
+        <br>
 
         <label for="harga">Harga Penawaran</label>
         <input type="number" name="harga" id="harga"
