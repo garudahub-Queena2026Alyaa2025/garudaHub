@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         'role' => \App\Http\Middleware\RoleMiddleware::class,
     ]);
 
+    $middleware->trustProxies(at: '*');
+
     $middleware->append(
         \App\Http\Middleware\SecurityHeaders::class
     );
