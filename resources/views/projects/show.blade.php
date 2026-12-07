@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -18,8 +17,10 @@
     <p><strong>Batas Lelang:</strong> {{ $project->batas_lelang }}</p>
     <p><strong>Status:</strong> {{ $project->status }}</p>
 
-    <a href="{{ route('projects.edit', $project->id) }}">Edit Proyek</a>
-    |
+    @if (auth()->user()->role === 'klien' && (int) $project->client_id === (int) auth()->id())
+        <a href="{{ route('projects.edit', $project->id) }}">Edit Proyek</a>
+        |
+    @endif
     <a href="{{ route('projects.index') }}">Kembali</a>
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -21,19 +20,6 @@
     <form action="{{ route('projects.update', $project->id) }}" method="POST">
         @csrf
         @method('PUT')
-
-        <label for="client_id">Pilih Klien</label><br>
-        <select name="client_id" id="client_id" required>
-            <option value="">-- Pilih Klien --</option>
-
-            @foreach ($clients as $client)
-                <option value="{{ $client->id }}"
-                    {{ old('client_id', $project->client_id) == $client->id ? 'selected' : '' }}>
-                    {{ $client->nama }}
-                </option>
-            @endforeach
-        </select>
-        <br><br>
 
         <label for="judul">Judul Proyek</label><br>
         <input type="text" name="judul" id="judul"
