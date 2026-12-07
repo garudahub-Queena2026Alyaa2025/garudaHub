@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -21,5 +20,7 @@
     <a href="{{ route('projects.edit', $project->id) }}">Edit Proyek</a>
     |
     <a href="{{ route('projects.index') }}">Kembali</a>
+
+    @include('ratings._form', ['project' => $project])
 </body>
 </html>

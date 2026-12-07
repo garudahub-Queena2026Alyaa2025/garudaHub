@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\BidController;
 use App\Http\Controllers\AuthController;
-
+use App\Http\Controllers\RatingController;
 
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
@@ -28,4 +28,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('projects', ProjectController::class);
     Route::resource('bids', BidController::class);
+
+    Route::post('/projects/{project}/rating', [RatingController::class, 'store'])
+        ->name('ratings.store');
 });
